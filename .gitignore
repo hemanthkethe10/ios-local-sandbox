@@ -1,0 +1,24 @@
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+*.xcuserdata/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+timeline.xctimeline
+playground.xcworkspace
+
+# Swift Package Manager
+.swiftpm/
+Packages/
+xcuserdata/
+
+# macOS
+.DS_Store
+
+# Secrets / local overrides
+Config.local.xcconfig
+**/GoogleService-Info.plist

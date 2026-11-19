@@ -1,0 +1,682 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		04CA8BC6A65522B8894A9875 /* SyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C613D4539B6894F0BD01B2F /* SyncService.swift */; };
+		07FE65CA1DB173434354CBCA /* SpendListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BC613AAA627D1FCA221D494 /* SpendListView.swift */; };
+		0EC88EB835E5B83D16161AD6 /* SpendDetailSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DB25B66386996B75253B3D5 /* SpendDetailSheet.swift */; };
+		16F80623AE7BDBB6B2B2C796 /* InsightsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAEDB5C2564096D5142A7F27 /* InsightsView.swift */; };
+		2B7562B552DD7A04D2AA1516 /* SwiftSoup in Frameworks */ = {isa = PBXBuildFile; productRef = C0C0260A6345C36C5D475FD5 /* SwiftSoup */; };
+		2E7D5E0D5DE8E11C69F10245 /* SpendInsightBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD98D94469E0D412817D5B10 /* SpendInsightBuilder.swift */; };
+		344C8637B26B5D6BB524D9CC /* GoogleServiceConfig.plist in Resources */ = {isa = PBXBuildFile; fileRef = DEC15E082727CDF05771AB6A /* GoogleServiceConfig.plist */; };
+		41B70638E16F2AE79912D60E /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C37CAD4F9D8609A2D4211984 /* KeychainStore.swift */; };
+		4C3D9BF7B90957601FEAA572 /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 1722B991F7CB533942ABA0BC /* GoogleSignInSwift */; };
+		4F5845BB2E7910AA93C164D2 /* SkipRuleMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = B134465A9D81F93FCB9D2516 /* SkipRuleMatcher.swift */; };
+		5076259CEB2330E822B91AD1 /* FinanceMailApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 772BEB7D91F253A28687EF42 /* FinanceMailApp.swift */; };
+		6B94FD7F573C8226F46346F9 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = B77E4FBFA6F7C00A1B67CC70 /* AppConfig.swift */; };
+		724BF26D0309F43BFDA059FD /* SampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD340A2D381DAA5208AED467 /* SampleData.swift */; };
+		742AB76200B5237B416C8579 /* MailKindClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1CF6A01A0070D2648AC2C95 /* MailKindClassifier.swift */; };
+		78FCE68F74AE6E24590A5073 /* InsightsCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3F2643D28E55FBA638BE4CA /* InsightsCalculator.swift */; };
+		822A63308766812CADE62B44 /* EmailContentCleaner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CFB6B3E2AA21A063F8ED091 /* EmailContentCleaner.swift */; };
+		9106EEDC3624021BA10AC4C0 /* Transaction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A21E86A1FD2D2F7D9F8EACA /* Transaction.swift */; };
+		A0C5B73D161B92194EF48DE5 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E71C28D7402E3FF43155386 /* Theme.swift */; };
+		C3977ED75E2F09A401F47F36 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 249DE934715FA454F16D46E2 /* GoogleSignIn */; };
+		D875325E90A9FB057AC84C45 /* TransactionParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C77DCEE14A54641C135C4DEF /* TransactionParserTests.swift */; };
+		DB44C95B1409C4595C9F7427 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 83E556A91B731F7E327A0655 /* Assets.xcassets */; };
+		DD4A2955249D405FEFF3C454 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CA692036BDA42EBF82A59B4 /* RootTabView.swift */; };
+		E948E2E36569E61FC8C65CDA /* GoogleAuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 843C58EDE7C2467D6BD55801 /* GoogleAuthService.swift */; };
+		ECE6E77CCE8C2BF58083C3E1 /* GmailService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 986BB4F22C6F9FF0F8B7CE2C /* GmailService.swift */; };
+		F949660869ECE1649FACCD07 /* TransactionParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CB9F98BA103E3B156F38C1A /* TransactionParser.swift */; };
+		FB222FF5F9310F08F6867F78 /* ConnectGmailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C03C4341D4584793072702BD /* ConnectGmailView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8CE02D96273AEF2DDBE30A2F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CB6E7FD1D5D2E14D3EF470CD /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1BDB03301DCCFB6044A06E18;
+			remoteInfo = FinanceMail;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0CA692036BDA42EBF82A59B4 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		20C60B2279CDD8B594A7AF3F /* FinanceMailTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FinanceMailTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3CB9F98BA103E3B156F38C1A /* TransactionParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionParser.swift; sourceTree = "<group>"; };
+		4BC613AAA627D1FCA221D494 /* SpendListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpendListView.swift; sourceTree = "<group>"; };
+		4E71C28D7402E3FF43155386 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		772BEB7D91F253A28687EF42 /* FinanceMailApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinanceMailApp.swift; sourceTree = "<group>"; };
+		7A21E86A1FD2D2F7D9F8EACA /* Transaction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Transaction.swift; sourceTree = "<group>"; };
+		83E556A91B731F7E327A0655 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		843C58EDE7C2467D6BD55801 /* GoogleAuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleAuthService.swift; sourceTree = "<group>"; };
+		94382CAAD68AE2DD34F497C3 /* FinanceMail.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FinanceMail.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		986BB4F22C6F9FF0F8B7CE2C /* GmailService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GmailService.swift; sourceTree = "<group>"; };
+		9C613D4539B6894F0BD01B2F /* SyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncService.swift; sourceTree = "<group>"; };
+		9CFB6B3E2AA21A063F8ED091 /* EmailContentCleaner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmailContentCleaner.swift; sourceTree = "<group>"; };
+		9DB25B66386996B75253B3D5 /* SpendDetailSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpendDetailSheet.swift; sourceTree = "<group>"; };
+		B134465A9D81F93FCB9D2516 /* SkipRuleMatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkipRuleMatcher.swift; sourceTree = "<group>"; };
+		B77E4FBFA6F7C00A1B67CC70 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		BAEDB5C2564096D5142A7F27 /* InsightsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsView.swift; sourceTree = "<group>"; };
+		BD340A2D381DAA5208AED467 /* SampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleData.swift; sourceTree = "<group>"; };
+		C03C4341D4584793072702BD /* ConnectGmailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectGmailView.swift; sourceTree = "<group>"; };
+		C37CAD4F9D8609A2D4211984 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		C3F2643D28E55FBA638BE4CA /* InsightsCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsCalculator.swift; sourceTree = "<group>"; };
+		C77DCEE14A54641C135C4DEF /* TransactionParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionParserTests.swift; sourceTree = "<group>"; };
+		D1CF6A01A0070D2648AC2C95 /* MailKindClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MailKindClassifier.swift; sourceTree = "<group>"; };
+		DEC15E082727CDF05771AB6A /* GoogleServiceConfig.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = GoogleServiceConfig.plist; sourceTree = "<group>"; };
+		FD98D94469E0D412817D5B10 /* SpendInsightBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpendInsightBuilder.swift; sourceTree = "<group>"; };
+		"TEMP_FADA7D29-9C6B-4C9D-884C-413CBFE6F972" /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		BB188C7F6E83F17B1EE3EEA4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C3977ED75E2F09A401F47F36 /* GoogleSignIn in Frameworks */,
+				4C3D9BF7B90957601FEAA572 /* GoogleSignInSwift in Frameworks */,
+				2B7562B552DD7A04D2AA1516 /* SwiftSoup in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0BF8A9F582343F8DCE3C2FA0 /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				4E71C28D7402E3FF43155386 /* Theme.swift */,
+			);
+			path = Design;
+			sourceTree = "<group>";
+		};
+		15B3B1BA6293085FC3B290D8 /* Parsing */ = {
+			isa = PBXGroup;
+			children = (
+				9CFB6B3E2AA21A063F8ED091 /* EmailContentCleaner.swift */,
+				D1CF6A01A0070D2648AC2C95 /* MailKindClassifier.swift */,
+				3CB9F98BA103E3B156F38C1A /* TransactionParser.swift */,
+			);
+			path = Parsing;
+			sourceTree = "<group>";
+		};
+		254C7B9D5E19002E6D74497E /* Insights */ = {
+			isa = PBXGroup;
+			children = (
+				C3F2643D28E55FBA638BE4CA /* InsightsCalculator.swift */,
+				BAEDB5C2564096D5142A7F27 /* InsightsView.swift */,
+			);
+			path = Insights;
+			sourceTree = "<group>";
+		};
+		273FBE62632D5252148300EB /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				843C58EDE7C2467D6BD55801 /* GoogleAuthService.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		2ABC571F38810D491F890F7B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				94382CAAD68AE2DD34F497C3 /* FinanceMail.app */,
+				20C60B2279CDD8B594A7AF3F /* FinanceMailTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		3658C7A1A9F7D66682829844 /* FinanceMailTests */ = {
+			isa = PBXGroup;
+			children = (
+				C77DCEE14A54641C135C4DEF /* TransactionParserTests.swift */,
+			);
+			path = FinanceMailTests;
+			sourceTree = "<group>";
+		};
+		40A6B8D06EDADF0C3963494A /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				7A21E86A1FD2D2F7D9F8EACA /* Transaction.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		4270FBEEC670DD39AA1C6DCE /* Gmail */ = {
+			isa = PBXGroup;
+			children = (
+				986BB4F22C6F9FF0F8B7CE2C /* GmailService.swift */,
+			);
+			path = Gmail;
+			sourceTree = "<group>";
+		};
+		45CEBDD455F8BE68309883FF /* App */ = {
+			isa = PBXGroup;
+			children = (
+				772BEB7D91F253A28687EF42 /* FinanceMailApp.swift */,
+				0CA692036BDA42EBF82A59B4 /* RootTabView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		5309CD920CF87225975980DD /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				C37CAD4F9D8609A2D4211984 /* KeychainStore.swift */,
+				BD340A2D381DAA5208AED467 /* SampleData.swift */,
+				B134465A9D81F93FCB9D2516 /* SkipRuleMatcher.swift */,
+				9C613D4539B6894F0BD01B2F /* SyncService.swift */,
+			);
+			path = Persistence;
+			sourceTree = "<group>";
+		};
+		54A21454F93EAA17406DF73D /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				C03C4341D4584793072702BD /* ConnectGmailView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		587F2CAECD821558596911D7 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				9DB25B66386996B75253B3D5 /* SpendDetailSheet.swift */,
+				FD98D94469E0D412817D5B10 /* SpendInsightBuilder.swift */,
+				4BC613AAA627D1FCA221D494 /* SpendListView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		78927BF1BC5A323A453F9252 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				83E556A91B731F7E327A0655 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		7CE0E69538D6127404B4B869 = {
+			isa = PBXGroup;
+			children = (
+				88C1AED2C4EC661628C2BB95 /* FinanceMail */,
+				3658C7A1A9F7D66682829844 /* FinanceMailTests */,
+				2ABC571F38810D491F890F7B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		84002B5775BF84F7BB3A6FD8 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				B77E4FBFA6F7C00A1B67CC70 /* AppConfig.swift */,
+				DEC15E082727CDF05771AB6A /* GoogleServiceConfig.plist */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		88C1AED2C4EC661628C2BB95 /* FinanceMail */ = {
+			isa = PBXGroup;
+			children = (
+				45CEBDD455F8BE68309883FF /* App */,
+				273FBE62632D5252148300EB /* Auth */,
+				84002B5775BF84F7BB3A6FD8 /* Config */,
+				0BF8A9F582343F8DCE3C2FA0 /* Design */,
+				B7A00DB40923EB65C46503E8 /* Features */,
+				4270FBEEC670DD39AA1C6DCE /* Gmail */,
+				40A6B8D06EDADF0C3963494A /* Models */,
+				15B3B1BA6293085FC3B290D8 /* Parsing */,
+				5309CD920CF87225975980DD /* Persistence */,
+				78927BF1BC5A323A453F9252 /* Resources */,
+			);
+			path = FinanceMail;
+			sourceTree = "<group>";
+		};
+		B7A00DB40923EB65C46503E8 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				587F2CAECD821558596911D7 /* Home */,
+				254C7B9D5E19002E6D74497E /* Insights */,
+				54A21454F93EAA17406DF73D /* Onboarding */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		"TEMP_A3F83C0E-6ADC-4BFF-ACE9-68800800EA8A" /* ios-local-sandbox */ = {
+			isa = PBXGroup;
+			children = (
+				"TEMP_FADA7D29-9C6B-4C9D-884C-413CBFE6F972" /* Config.xcconfig */,
+			);
+			path = "ios-local-sandbox";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		119F7BCB59D573DEB5CC538F /* FinanceMailTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5072556AD286462EB1796FAE /* Build configuration list for PBXNativeTarget "FinanceMailTests" */;
+			buildPhases = (
+				51ACD24D605F0FF8A9A93943 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F289CDD2EE4B1B297F740BC7 /* PBXTargetDependency */,
+			);
+			name = FinanceMailTests;
+			packageProductDependencies = (
+			);
+			productName = FinanceMailTests;
+			productReference = 20C60B2279CDD8B594A7AF3F /* FinanceMailTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		1BDB03301DCCFB6044A06E18 /* FinanceMail */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 199589F90B5F598921D43EAB /* Build configuration list for PBXNativeTarget "FinanceMail" */;
+			buildPhases = (
+				C8F9F07CE903529E26733D7C /* Sources */,
+				606F1BEC0B4CFFF0A36BE919 /* Resources */,
+				BB188C7F6E83F17B1EE3EEA4 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FinanceMail;
+			packageProductDependencies = (
+				249DE934715FA454F16D46E2 /* GoogleSignIn */,
+				1722B991F7CB533942ABA0BC /* GoogleSignInSwift */,
+				C0C0260A6345C36C5D475FD5 /* SwiftSoup */,
+			);
+			productName = FinanceMail;
+			productReference = 94382CAAD68AE2DD34F497C3 /* FinanceMail.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CB6E7FD1D5D2E14D3EF470CD /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					119F7BCB59D573DEB5CC538F = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					1BDB03301DCCFB6044A06E18 = {
+						DevelopmentTeam = 2A33D5TZ63;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 055B9A3A6C4A34E9F3FE7A6C /* Build configuration list for PBXProject "FinanceMail" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 7CE0E69538D6127404B4B869;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				0C30401749A056D73F35ACCB /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+				35669C0F93DA495D6D202EA5 /* XCRemoteSwiftPackageReference "SwiftSoup" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 2ABC571F38810D491F890F7B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1BDB03301DCCFB6044A06E18 /* FinanceMail */,
+				119F7BCB59D573DEB5CC538F /* FinanceMailTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		606F1BEC0B4CFFF0A36BE919 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DB44C95B1409C4595C9F7427 /* Assets.xcassets in Resources */,
+				344C8637B26B5D6BB524D9CC /* GoogleServiceConfig.plist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		51ACD24D605F0FF8A9A93943 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D875325E90A9FB057AC84C45 /* TransactionParserTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C8F9F07CE903529E26733D7C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6B94FD7F573C8226F46346F9 /* AppConfig.swift in Sources */,
+				FB222FF5F9310F08F6867F78 /* ConnectGmailView.swift in Sources */,
+				822A63308766812CADE62B44 /* EmailContentCleaner.swift in Sources */,
+				5076259CEB2330E822B91AD1 /* FinanceMailApp.swift in Sources */,
+				ECE6E77CCE8C2BF58083C3E1 /* GmailService.swift in Sources */,
+				E948E2E36569E61FC8C65CDA /* GoogleAuthService.swift in Sources */,
+				78FCE68F74AE6E24590A5073 /* InsightsCalculator.swift in Sources */,
+				16F80623AE7BDBB6B2B2C796 /* InsightsView.swift in Sources */,
+				41B70638E16F2AE79912D60E /* KeychainStore.swift in Sources */,
+				742AB76200B5237B416C8579 /* MailKindClassifier.swift in Sources */,
+				DD4A2955249D405FEFF3C454 /* RootTabView.swift in Sources */,
+				724BF26D0309F43BFDA059FD /* SampleData.swift in Sources */,
+				4F5845BB2E7910AA93C164D2 /* SkipRuleMatcher.swift in Sources */,
+				0EC88EB835E5B83D16161AD6 /* SpendDetailSheet.swift in Sources */,
+				2E7D5E0D5DE8E11C69F10245 /* SpendInsightBuilder.swift in Sources */,
+				07FE65CA1DB173434354CBCA /* SpendListView.swift in Sources */,
+				04CA8BC6A65522B8894A9875 /* SyncService.swift in Sources */,
+				A0C5B73D161B92194EF48DE5 /* Theme.swift in Sources */,
+				9106EEDC3624021BA10AC4C0 /* Transaction.swift in Sources */,
+				F949660869ECE1649FACCD07 /* TransactionParser.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		F289CDD2EE4B1B297F740BC7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1BDB03301DCCFB6044A06E18 /* FinanceMail */;
+			targetProxy = 8CE02D96273AEF2DDBE30A2F /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		14ACD0A4A1A88E70F946C081 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2A33D5TZ63;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_TESTABILITY = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FinanceMail/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hemanthk.FinanceMail;
+				PRODUCT_NAME = FinanceMail;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		21888F4F95B816CA43E57EEA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hemanthk.FinanceMailTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FinanceMail.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FinanceMail";
+			};
+			name = Debug;
+		};
+		3F75CD0E6E4F23CE261AB6C5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hemanthk.FinanceMailTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FinanceMail.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FinanceMail";
+			};
+			name = Release;
+		};
+		47CD5F7A88394BD213936C77 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = "TEMP_FADA7D29-9C6B-4C9D-884C-413CBFE6F972" /* Config.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		79C0C1BFC9EF960EFE876721 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = "TEMP_FADA7D29-9C6B-4C9D-884C-413CBFE6F972" /* Config.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		F63AE9D260B023875FC04C19 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2A33D5TZ63;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_TESTABILITY = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FinanceMail/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hemanthk.FinanceMail;
+				PRODUCT_NAME = FinanceMail;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		055B9A3A6C4A34E9F3FE7A6C /* Build configuration list for PBXProject "FinanceMail" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				79C0C1BFC9EF960EFE876721 /* Debug */,
+				47CD5F7A88394BD213936C77 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		199589F90B5F598921D43EAB /* Build configuration list for PBXNativeTarget "FinanceMail" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				14ACD0A4A1A88E70F946C081 /* Debug */,
+				F63AE9D260B023875FC04C19 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5072556AD286462EB1796FAE /* Build configuration list for PBXNativeTarget "FinanceMailTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				21888F4F95B816CA43E57EEA /* Debug */,
+				3F75CD0E6E4F23CE261AB6C5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		0C30401749A056D73F35ACCB /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.0.0;
+			};
+		};
+		35669C0F93DA495D6D202EA5 /* XCRemoteSwiftPackageReference "SwiftSoup" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/scinfu/SwiftSoup.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.7.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1722B991F7CB533942ABA0BC /* GoogleSignInSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0C30401749A056D73F35ACCB /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignInSwift;
+		};
+		249DE934715FA454F16D46E2 /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0C30401749A056D73F35ACCB /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
+		C0C0260A6345C36C5D475FD5 /* SwiftSoup */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 35669C0F93DA495D6D202EA5 /* XCRemoteSwiftPackageReference "SwiftSoup" */;
+			productName = SwiftSoup;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = CB6E7FD1D5D2E14D3EF470CD /* Project object */;
+}
