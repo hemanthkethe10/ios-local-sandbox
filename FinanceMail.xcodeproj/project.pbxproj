@@ -11,28 +11,46 @@
 		07FE65CA1DB173434354CBCA /* SpendListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BC613AAA627D1FCA221D494 /* SpendListView.swift */; };
 		0EC88EB835E5B83D16161AD6 /* SpendDetailSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DB25B66386996B75253B3D5 /* SpendDetailSheet.swift */; };
 		16F80623AE7BDBB6B2B2C796 /* InsightsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAEDB5C2564096D5142A7F27 /* InsightsView.swift */; };
+		19918E5855CDC404387E5C5B /* MerchantAlias.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A399FCD34284A1E5EE452D8 /* MerchantAlias.swift */; };
+		275664A9AAAC480CA90793DF /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A835E06E3556BF8595D18D3E /* AppSettings.swift */; };
 		2B7562B552DD7A04D2AA1516 /* SwiftSoup in Frameworks */ = {isa = PBXBuildFile; productRef = C0C0260A6345C36C5D475FD5 /* SwiftSoup */; };
 		2E7D5E0D5DE8E11C69F10245 /* SpendInsightBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD98D94469E0D412817D5B10 /* SpendInsightBuilder.swift */; };
 		344C8637B26B5D6BB524D9CC /* GoogleServiceConfig.plist in Resources */ = {isa = PBXBuildFile; fileRef = DEC15E082727CDF05771AB6A /* GoogleServiceConfig.plist */; };
 		41B70638E16F2AE79912D60E /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C37CAD4F9D8609A2D4211984 /* KeychainStore.swift */; };
+		434484BF3FD4A8490C2669AE /* GoldPriceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 868B7AE1AACF57286BBB9D91 /* GoldPriceService.swift */; };
 		4C3D9BF7B90957601FEAA572 /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 1722B991F7CB533942ABA0BC /* GoogleSignInSwift */; };
+		4C869B2E640744EF3C9B7973 /* GoldMetricsCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A50C4FD08FE0D9477543FFA8 /* GoldMetricsCalculatorTests.swift */; };
 		4F5845BB2E7910AA93C164D2 /* SkipRuleMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = B134465A9D81F93FCB9D2516 /* SkipRuleMatcher.swift */; };
 		5076259CEB2330E822B91AD1 /* FinanceMailApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 772BEB7D91F253A28687EF42 /* FinanceMailApp.swift */; };
+		54747573A2D9AA973694CBB1 /* GoldPriceModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3B0D6D525AA59226197FAFF /* GoldPriceModels.swift */; };
 		6B94FD7F573C8226F46346F9 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = B77E4FBFA6F7C00A1B67CC70 /* AppConfig.swift */; };
 		724BF26D0309F43BFDA059FD /* SampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD340A2D381DAA5208AED467 /* SampleData.swift */; };
 		742AB76200B5237B416C8579 /* MailKindClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1CF6A01A0070D2648AC2C95 /* MailKindClassifier.swift */; };
 		78FCE68F74AE6E24590A5073 /* InsightsCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3F2643D28E55FBA638BE4CA /* InsightsCalculator.swift */; };
 		822A63308766812CADE62B44 /* EmailContentCleaner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CFB6B3E2AA21A063F8ED091 /* EmailContentCleaner.swift */; };
+		88B367DDE164A30F0B419F20 /* DailySpendNotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A15EAFCBFBAE9ECDD57E6E0D /* DailySpendNotificationService.swift */; };
+		89BB3CC74144938313A80AD6 /* GoldPriceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C002079F0EBB50FF176FDA6 /* GoldPriceView.swift */; };
 		9106EEDC3624021BA10AC4C0 /* Transaction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A21E86A1FD2D2F7D9F8EACA /* Transaction.swift */; };
 		A0C5B73D161B92194EF48DE5 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E71C28D7402E3FF43155386 /* Theme.swift */; };
+		ACFFB02A8389406DC33BC28F /* GoldMetricsCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 889E4A6F774DF772ADB35672 /* GoldMetricsCalculator.swift */; };
 		C3977ED75E2F09A401F47F36 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 249DE934715FA454F16D46E2 /* GoogleSignIn */; };
 		D875325E90A9FB057AC84C45 /* TransactionParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C77DCEE14A54641C135C4DEF /* TransactionParserTests.swift */; };
 		DB44C95B1409C4595C9F7427 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 83E556A91B731F7E327A0655 /* Assets.xcassets */; };
 		DD4A2955249D405FEFF3C454 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CA692036BDA42EBF82A59B4 /* RootTabView.swift */; };
 		E948E2E36569E61FC8C65CDA /* GoogleAuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 843C58EDE7C2467D6BD55801 /* GoogleAuthService.swift */; };
 		ECE6E77CCE8C2BF58083C3E1 /* GmailService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 986BB4F22C6F9FF0F8B7CE2C /* GmailService.swift */; };
+		F5CFA33767F7E7BAA4CE61C4 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3DE2F325244AE1DCB446E7D /* SettingsView.swift */; };
 		F949660869ECE1649FACCD07 /* TransactionParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CB9F98BA103E3B156F38C1A /* TransactionParser.swift */; };
+		FA5601D987FC08CE3A12788D /* GoldPriceNotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67C56EB6A65D9A8E5D3FE7B1 /* GoldPriceNotificationService.swift */; };
 		FB222FF5F9310F08F6867F78 /* ConnectGmailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C03C4341D4584793072702BD /* ConnectGmailView.swift */; };
+		FE46B542BAB52A51F86B594F /* MerchantNameService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6B2270E5DF55F0B02C5DD96 /* MerchantNameService.swift */; };
+		3C06614DF5F8411C8D5BCB15 /* CreditCardBill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68F0966E9D974C1B847D3984 /* CreditCardBill.swift */; };
+		10C06A0ECBD84478B97018B1 /* CreditCardBillParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAD5D43A13224C809AE595AC /* CreditCardBillParser.swift */; };
+		0A8BEC082EDB4043A92EDE11 /* SpendOptimizationBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 376A6BAED0754D589D4C1B7C /* SpendOptimizationBuilder.swift */; };
+		AA69B17D31E242EB8CA88303 /* GoldNewsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BB348A7B4B34B52AAD0C289 /* GoldNewsService.swift */; };
+		E1BEC85BE253446FAFF5CF46 /* BillDueNotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 086DEDAEBC5C46838379F4CE /* BillDueNotificationService.swift */; };
+		4BC88355C3064628B6942E2D /* JewelleryPriceCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D66EDD5DA74149FF9E9880B7 /* JewelleryPriceCalculatorTests.swift */; };
+		3F6575E4F13A4FCC8F7ED45D /* AgentDebugLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7F1E723C49F4C4EADBF3776 /* AgentDebugLog.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -47,19 +65,28 @@
 
 /* Begin PBXFileReference section */
 		0CA692036BDA42EBF82A59B4 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		1C002079F0EBB50FF176FDA6 /* GoldPriceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoldPriceView.swift; sourceTree = "<group>"; };
 		20C60B2279CDD8B594A7AF3F /* FinanceMailTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FinanceMailTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3CB9F98BA103E3B156F38C1A /* TransactionParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionParser.swift; sourceTree = "<group>"; };
 		4BC613AAA627D1FCA221D494 /* SpendListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpendListView.swift; sourceTree = "<group>"; };
 		4E71C28D7402E3FF43155386 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		67C56EB6A65D9A8E5D3FE7B1 /* GoldPriceNotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoldPriceNotificationService.swift; sourceTree = "<group>"; };
 		772BEB7D91F253A28687EF42 /* FinanceMailApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinanceMailApp.swift; sourceTree = "<group>"; };
 		7A21E86A1FD2D2F7D9F8EACA /* Transaction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Transaction.swift; sourceTree = "<group>"; };
+		7A399FCD34284A1E5EE452D8 /* MerchantAlias.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MerchantAlias.swift; sourceTree = "<group>"; };
 		83E556A91B731F7E327A0655 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		843C58EDE7C2467D6BD55801 /* GoogleAuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleAuthService.swift; sourceTree = "<group>"; };
+		868B7AE1AACF57286BBB9D91 /* GoldPriceService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoldPriceService.swift; sourceTree = "<group>"; };
+		889E4A6F774DF772ADB35672 /* GoldMetricsCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoldMetricsCalculator.swift; sourceTree = "<group>"; };
 		94382CAAD68AE2DD34F497C3 /* FinanceMail.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FinanceMail.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		986BB4F22C6F9FF0F8B7CE2C /* GmailService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GmailService.swift; sourceTree = "<group>"; };
 		9C613D4539B6894F0BD01B2F /* SyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncService.swift; sourceTree = "<group>"; };
 		9CFB6B3E2AA21A063F8ED091 /* EmailContentCleaner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmailContentCleaner.swift; sourceTree = "<group>"; };
 		9DB25B66386996B75253B3D5 /* SpendDetailSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpendDetailSheet.swift; sourceTree = "<group>"; };
+		A15EAFCBFBAE9ECDD57E6E0D /* DailySpendNotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailySpendNotificationService.swift; sourceTree = "<group>"; };
+		A3DE2F325244AE1DCB446E7D /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		A50C4FD08FE0D9477543FFA8 /* GoldMetricsCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoldMetricsCalculatorTests.swift; sourceTree = "<group>"; };
+		A835E06E3556BF8595D18D3E /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
 		B134465A9D81F93FCB9D2516 /* SkipRuleMatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkipRuleMatcher.swift; sourceTree = "<group>"; };
 		B77E4FBFA6F7C00A1B67CC70 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
 		BAEDB5C2564096D5142A7F27 /* InsightsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsView.swift; sourceTree = "<group>"; };
@@ -69,9 +96,18 @@
 		C3F2643D28E55FBA638BE4CA /* InsightsCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsCalculator.swift; sourceTree = "<group>"; };
 		C77DCEE14A54641C135C4DEF /* TransactionParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionParserTests.swift; sourceTree = "<group>"; };
 		D1CF6A01A0070D2648AC2C95 /* MailKindClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MailKindClassifier.swift; sourceTree = "<group>"; };
+		D6B2270E5DF55F0B02C5DD96 /* MerchantNameService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MerchantNameService.swift; sourceTree = "<group>"; };
 		DEC15E082727CDF05771AB6A /* GoogleServiceConfig.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = GoogleServiceConfig.plist; sourceTree = "<group>"; };
+		F3B0D6D525AA59226197FAFF /* GoldPriceModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoldPriceModels.swift; sourceTree = "<group>"; };
 		FD98D94469E0D412817D5B10 /* SpendInsightBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpendInsightBuilder.swift; sourceTree = "<group>"; };
-		"TEMP_FADA7D29-9C6B-4C9D-884C-413CBFE6F972" /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+		"TEMP_BD0A3B3D-3A03-403F-A2F7-5FA7D1B7788D" /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+		68F0966E9D974C1B847D3984 /* CreditCardBill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreditCardBill.swift; sourceTree = "<group>"; };
+		FAD5D43A13224C809AE595AC /* CreditCardBillParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreditCardBillParser.swift; sourceTree = "<group>"; };
+		376A6BAED0754D589D4C1B7C /* SpendOptimizationBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpendOptimizationBuilder.swift; sourceTree = "<group>"; };
+		9BB348A7B4B34B52AAD0C289 /* GoldNewsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoldNewsService.swift; sourceTree = "<group>"; };
+		086DEDAEBC5C46838379F4CE /* BillDueNotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillDueNotificationService.swift; sourceTree = "<group>"; };
+		D66EDD5DA74149FF9E9880B7 /* JewelleryPriceCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JewelleryPriceCalculatorTests.swift; sourceTree = "<group>"; };
+		C7F1E723C49F4C4EADBF3776 /* AgentDebugLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentDebugLog.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -99,6 +135,7 @@
 		15B3B1BA6293085FC3B290D8 /* Parsing */ = {
 			isa = PBXGroup;
 			children = (
+				FAD5D43A13224C809AE595AC /* CreditCardBillParser.swift */,
 				9CFB6B3E2AA21A063F8ED091 /* EmailContentCleaner.swift */,
 				D1CF6A01A0070D2648AC2C95 /* MailKindClassifier.swift */,
 				3CB9F98BA103E3B156F38C1A /* TransactionParser.swift */,
@@ -109,6 +146,7 @@
 		254C7B9D5E19002E6D74497E /* Insights */ = {
 			isa = PBXGroup;
 			children = (
+				376A6BAED0754D589D4C1B7C /* SpendOptimizationBuilder.swift */,
 				C3F2643D28E55FBA638BE4CA /* InsightsCalculator.swift */,
 				BAEDB5C2564096D5142A7F27 /* InsightsView.swift */,
 			);
@@ -135,6 +173,8 @@
 		3658C7A1A9F7D66682829844 /* FinanceMailTests */ = {
 			isa = PBXGroup;
 			children = (
+				D66EDD5DA74149FF9E9880B7 /* JewelleryPriceCalculatorTests.swift */,
+				A50C4FD08FE0D9477543FFA8 /* GoldMetricsCalculatorTests.swift */,
 				C77DCEE14A54641C135C4DEF /* TransactionParserTests.swift */,
 			);
 			path = FinanceMailTests;
@@ -143,6 +183,9 @@
 		40A6B8D06EDADF0C3963494A /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				68F0966E9D974C1B847D3984 /* CreditCardBill.swift */,
+				F3B0D6D525AA59226197FAFF /* GoldPriceModels.swift */,
+				7A399FCD34284A1E5EE452D8 /* MerchantAlias.swift */,
 				7A21E86A1FD2D2F7D9F8EACA /* Transaction.swift */,
 			);
 			path = Models;
@@ -168,7 +211,14 @@
 		5309CD920CF87225975980DD /* Persistence */ = {
 			isa = PBXGroup;
 			children = (
+				C7F1E723C49F4C4EADBF3776 /* AgentDebugLog.swift */,
+				086DEDAEBC5C46838379F4CE /* BillDueNotificationService.swift */,
+				9BB348A7B4B34B52AAD0C289 /* GoldNewsService.swift */,
+				A15EAFCBFBAE9ECDD57E6E0D /* DailySpendNotificationService.swift */,
+				67C56EB6A65D9A8E5D3FE7B1 /* GoldPriceNotificationService.swift */,
+				868B7AE1AACF57286BBB9D91 /* GoldPriceService.swift */,
 				C37CAD4F9D8609A2D4211984 /* KeychainStore.swift */,
+				D6B2270E5DF55F0B02C5DD96 /* MerchantNameService.swift */,
 				BD340A2D381DAA5208AED467 /* SampleData.swift */,
 				B134465A9D81F93FCB9D2516 /* SkipRuleMatcher.swift */,
 				9C613D4539B6894F0BD01B2F /* SyncService.swift */,
@@ -237,20 +287,40 @@
 			path = FinanceMail;
 			sourceTree = "<group>";
 		};
+		A69CD2529D0A9A374420AE48 /* Gold */ = {
+			isa = PBXGroup;
+			children = (
+				889E4A6F774DF772ADB35672 /* GoldMetricsCalculator.swift */,
+				1C002079F0EBB50FF176FDA6 /* GoldPriceView.swift */,
+			);
+			path = Gold;
+			sourceTree = "<group>";
+		};
 		B7A00DB40923EB65C46503E8 /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				A69CD2529D0A9A374420AE48 /* Gold */,
 				587F2CAECD821558596911D7 /* Home */,
 				254C7B9D5E19002E6D74497E /* Insights */,
 				54A21454F93EAA17406DF73D /* Onboarding */,
+				F514D9A2E908444AE75E3693 /* Settings */,
 			);
 			path = Features;
 			sourceTree = "<group>";
 		};
-		"TEMP_A3F83C0E-6ADC-4BFF-ACE9-68800800EA8A" /* ios-local-sandbox */ = {
+		F514D9A2E908444AE75E3693 /* Settings */ = {
 			isa = PBXGroup;
 			children = (
-				"TEMP_FADA7D29-9C6B-4C9D-884C-413CBFE6F972" /* Config.xcconfig */,
+				A835E06E3556BF8595D18D3E /* AppSettings.swift */,
+				A3DE2F325244AE1DCB446E7D /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		"TEMP_4B6D8B67-B8CE-4CF0-912F-5AD041638A7F" /* ios-local-sandbox */ = {
+			isa = PBXGroup;
+			children = (
+				"TEMP_BD0A3B3D-3A03-403F-A2F7-5FA7D1B7788D" /* Config.xcconfig */,
 			);
 			path = "ios-local-sandbox";
 			sourceTree = "<group>";
@@ -358,6 +428,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4C869B2E640744EF3C9B7973 /* GoldMetricsCalculatorTests.swift in Sources */,
+				4BC88355C3064628B6942E2D /* JewelleryPriceCalculatorTests.swift in Sources */,
 				D875325E90A9FB057AC84C45 /* TransactionParserTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -367,17 +439,33 @@
 			buildActionMask = 2147483647;
 			files = (
 				6B94FD7F573C8226F46346F9 /* AppConfig.swift in Sources */,
+				275664A9AAAC480CA90793DF /* AppSettings.swift in Sources */,
 				FB222FF5F9310F08F6867F78 /* ConnectGmailView.swift in Sources */,
+				88B367DDE164A30F0B419F20 /* DailySpendNotificationService.swift in Sources */,
 				822A63308766812CADE62B44 /* EmailContentCleaner.swift in Sources */,
 				5076259CEB2330E822B91AD1 /* FinanceMailApp.swift in Sources */,
+				3F6575E4F13A4FCC8F7ED45D /* AgentDebugLog.swift in Sources */,
+				3C06614DF5F8411C8D5BCB15 /* CreditCardBill.swift in Sources */,
+				10C06A0ECBD84478B97018B1 /* CreditCardBillParser.swift in Sources */,
+				0A8BEC082EDB4043A92EDE11 /* SpendOptimizationBuilder.swift in Sources */,
+				AA69B17D31E242EB8CA88303 /* GoldNewsService.swift in Sources */,
+				E1BEC85BE253446FAFF5CF46 /* BillDueNotificationService.swift in Sources */,
 				ECE6E77CCE8C2BF58083C3E1 /* GmailService.swift in Sources */,
+				ACFFB02A8389406DC33BC28F /* GoldMetricsCalculator.swift in Sources */,
+				54747573A2D9AA973694CBB1 /* GoldPriceModels.swift in Sources */,
+				FA5601D987FC08CE3A12788D /* GoldPriceNotificationService.swift in Sources */,
+				434484BF3FD4A8490C2669AE /* GoldPriceService.swift in Sources */,
+				89BB3CC74144938313A80AD6 /* GoldPriceView.swift in Sources */,
 				E948E2E36569E61FC8C65CDA /* GoogleAuthService.swift in Sources */,
 				78FCE68F74AE6E24590A5073 /* InsightsCalculator.swift in Sources */,
 				16F80623AE7BDBB6B2B2C796 /* InsightsView.swift in Sources */,
 				41B70638E16F2AE79912D60E /* KeychainStore.swift in Sources */,
 				742AB76200B5237B416C8579 /* MailKindClassifier.swift in Sources */,
+				19918E5855CDC404387E5C5B /* MerchantAlias.swift in Sources */,
+				FE46B542BAB52A51F86B594F /* MerchantNameService.swift in Sources */,
 				DD4A2955249D405FEFF3C454 /* RootTabView.swift in Sources */,
 				724BF26D0309F43BFDA059FD /* SampleData.swift in Sources */,
+				F5CFA33767F7E7BAA4CE61C4 /* SettingsView.swift in Sources */,
 				4F5845BB2E7910AA93C164D2 /* SkipRuleMatcher.swift in Sources */,
 				0EC88EB835E5B83D16161AD6 /* SpendDetailSheet.swift in Sources */,
 				2E7D5E0D5DE8E11C69F10245 /* SpendInsightBuilder.swift in Sources */,
@@ -460,7 +548,7 @@
 		};
 		47CD5F7A88394BD213936C77 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_FADA7D29-9C6B-4C9D-884C-413CBFE6F972" /* Config.xcconfig */;
+			baseConfigurationReference = "TEMP_BD0A3B3D-3A03-403F-A2F7-5FA7D1B7788D" /* Config.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -520,7 +608,7 @@
 		};
 		79C0C1BFC9EF960EFE876721 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_FADA7D29-9C6B-4C9D-884C-413CBFE6F972" /* Config.xcconfig */;
+			baseConfigurationReference = "TEMP_BD0A3B3D-3A03-403F-A2F7-5FA7D1B7788D" /* Config.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;

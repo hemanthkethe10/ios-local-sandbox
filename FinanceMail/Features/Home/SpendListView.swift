@@ -5,9 +5,11 @@ struct SpendListView: View {
     @Environment(\.modelContext) private var modelContext
     @EnvironmentObject private var auth: GoogleAuthService
     @EnvironmentObject private var sync: SyncService
+    @EnvironmentObject private var settings: AppSettings
     @Query(sort: \Transaction.date, order: .reverse) private var transactions: [Transaction]
 
     @State private var selectedTransaction: Transaction?
+    @State private var showSettings = false
 
     var body: some View {
         NavigationStack {
@@ -40,6 +42,14 @@ struct SpendListView: View {
             .financeBackground()
             .navigationTitle("Spends")
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        showSettings = true
+                    } label: {
+                        Image(systemName: "gearshape.fill")
+                    }
+                    .accessibilityLabel("Settings")
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     if auth.isSignedIn {
                         Button {
@@ -58,6 +68,10 @@ struct SpendListView: View {
             .sheet(item: $selectedTransaction) { tx in
                 SpendDetailSheet(transaction: tx, allTransactions: transactions)
             }
+            .sheet(isPresented: $showSettings) {
+                SettingsView()
+                    .environmentObject(settings)
+            }
         }
     }
 
@@ -69,6 +83,9 @@ struct SpendListView: View {
             Text(InsightsCalculator.monthTotal(transactions).inrString)
                 .font(.system(size: 34, weight: .bold, design: .rounded))
                 .foregroundStyle(Theme.ink)
+            Text("Last 24h · \(InsightsCalculator.last24HoursTotal(transactions).inrString)")
+                .font(.caption.weight(.medium))
+                .foregroundStyle(Theme.accent)
             if let status = sync.statusMessage {
                 Text(status)
                     .font(.caption)

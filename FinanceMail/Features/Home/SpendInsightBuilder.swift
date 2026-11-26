@@ -6,17 +6,25 @@ enum SpendInsightBuilder {
 
         lines.append("Amount spent: \(transaction.amount.inrString)")
 
-        let merchantTotal = all
-            .filter { SkipRuleMatcher.normalizeMerchant($0.merchant) == SkipRuleMatcher.normalizeMerchant(transaction.merchant) }
-            .reduce(0.0) { $0 + $1.amount }
-        if merchantTotal > transaction.amount {
-            lines.append("Total with \(transaction.merchant): \(merchantTotal.inrString)")
+        let merchantTxs = all.filter {
+            MerchantNameService.isSimilar($0.merchant, transaction.merchant)
+        }
+        let merchantTotal = merchantTxs.reduce(0.0) { $0 + $1.amount }
+        if merchantTxs.count > 1 {
+            lines.append(
+                "Total with \(transaction.merchant): \(merchantTotal.inrString) across \(merchantTxs.count) payments"
+            )
         }
 
         let monthTotal = InsightsCalculator.monthTotal(all)
         if monthTotal > 0 {
-            let share = Int((transaction.amount / monthTotal) * 100)
-            lines.append("This is \(share)% of your last 30 days spend")
+            let share = transaction.amount.percentOf(monthTotal)
+            lines.append("This is \(share) of your last 30 days spend")
+        }
+
+        if merchantTotal > 0, monthTotal > 0 {
+            let merchantShare = merchantTotal.percentOf(monthTotal)
+            lines.append("This merchant is \(merchantShare) of your last 30 days spend")
         }
 
         let blob = (transaction.emailSubject + " " + transaction.emailBody + " " + transaction.merchant).lowercased()

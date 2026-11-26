@@ -34,6 +34,7 @@ final class SyncService: ObservableObject {
             statusMessage = "Fetching last \(AppConfig.gmailLookbackDays) days…"
             let summaries = try await gmail.listSpendMessages(accessToken: token)
             let skipRules = (try? modelContext.fetch(FetchDescriptor<SkipRule>())) ?? []
+            let aliases = (try? modelContext.fetch(FetchDescriptor<MerchantAlias>())) ?? []
             statusMessage = "Parsing \(summaries.count) messages…"
 
             var inserted = 0
@@ -91,12 +92,13 @@ final class SyncService: ObservableObject {
 
                 let bodyText = EmailContentCleaner.clean(detail.plainBody)
                 let snippet = usefulSnippet(detail: detail, parsed: parsed)
+                let merchant = MerchantNameService.resolve(parsed.merchant, aliases: aliases)
 
                 if let existing {
                     let previousTags = existing.tags
                     existing.amount = parsed.amount
                     existing.currency = parsed.currency
-                    existing.merchant = parsed.merchant
+                    existing.merchant = merchant
                     existing.category = parsed.category
                     existing.channel = parsed.channel
                     existing.date = parsed.date
@@ -111,7 +113,7 @@ final class SyncService: ObservableObject {
                     let tx = Transaction(
                         amount: parsed.amount,
                         currency: parsed.currency,
-                        merchant: parsed.merchant,
+                        merchant: merchant,
                         category: parsed.category,
                         channel: parsed.channel,
                         date: parsed.date,
@@ -133,14 +135,104 @@ final class SyncService: ObservableObject {
                 clearSampleData(in: modelContext)
             }
 
+            statusMessage = "Checking credit card bills…"
+            let billStats = try await syncBills(accessToken: token, modelContext: modelContext)
+
             try modelContext.save()
             lastSyncedAt = .now
             statusMessage = "Sync done — \(inserted) new, \(updated) updated, \(ignoredNonSpend) non-spends ignored, \(skipped) skipped"
-                + (reviewed > 0 ? " (\(reviewed) need review)." : ".")
+                + (reviewed > 0 ? " (\(reviewed) need review)" : "")
+                + "; bills \(billStats.inserted) new / \(billStats.updated) updated."
+            // #region agent log
+            AgentDebugLog.log(
+                "Sync finished",
+                hypothesisId: "H4",
+                location: "SyncService.swift:sync",
+                data: [
+                    "inserted": inserted,
+                    "updated": updated,
+                    "ignoredNonSpend": ignoredNonSpend,
+                    "billsInserted": billStats.inserted,
+                    "billsUpdated": billStats.updated,
+                    "billsListed": billStats.listed,
+                    "billsParsed": billStats.parsed
+                ]
+            )
+            // #endregion
         } catch {
+            // #region agent log
+            AgentDebugLog.log(
+                "Sync failed",
+                hypothesisId: "H4",
+                location: "SyncService.swift:sync",
+                data: ["error": error.localizedDescription]
+            )
+            // #endregion
             lastError = error.localizedDescription
             statusMessage = nil
         }
+    }
+
+    private struct BillSyncStats {
+        var inserted = 0
+        var updated = 0
+        var listed = 0
+        var parsed = 0
+    }
+
+    private func syncBills(accessToken: String, modelContext: ModelContext) async throws -> BillSyncStats {
+        let summaries = try await gmail.listBillMessages(accessToken: accessToken)
+        var stats = BillSyncStats()
+        stats.listed = summaries.count
+
+        for summary in summaries {
+            let detail = try await gmail.fetchMessage(id: summary.id, accessToken: accessToken)
+            let cleanedBody = EmailContentCleaner.clean(detail.plainBody)
+            let kind = MailKindClassifier.classify(
+                subject: detail.subject,
+                body: cleanedBody.isEmpty ? detail.snippet : cleanedBody,
+                from: detail.from
+            )
+            // Only keep reminder / statement-like mails from the bill query.
+            guard kind == .reminder || kind == .statement || kind == .other else { continue }
+            guard let parsed = CreditCardBillParser.parse(message: detail) else { continue }
+            stats.parsed += 1
+
+            if let existing = findBill(gmailId: detail.id, in: modelContext) {
+                existing.issuer = parsed.issuer
+                existing.cardLast4 = parsed.cardLast4
+                existing.totalDue = parsed.totalDue
+                existing.minDue = parsed.minDue
+                existing.dueDate = parsed.dueDate
+                existing.emailSubject = detail.subject
+                existing.emailFrom = detail.from
+                existing.emailSnippet = detail.snippet
+                existing.updatedAt = .now
+                stats.updated += 1
+            } else {
+                let bill = CreditCardBill(
+                    gmailMessageId: detail.id,
+                    issuer: parsed.issuer,
+                    cardLast4: parsed.cardLast4,
+                    totalDue: parsed.totalDue,
+                    minDue: parsed.minDue,
+                    dueDate: parsed.dueDate,
+                    emailSubject: detail.subject,
+                    emailFrom: detail.from,
+                    emailSnippet: detail.snippet
+                )
+                modelContext.insert(bill)
+                stats.inserted += 1
+            }
+        }
+        return stats
+    }
+
+    private func findBill(gmailId: String, in context: ModelContext) -> CreditCardBill? {
+        let predicate = #Predicate<CreditCardBill> { $0.gmailMessageId == gmailId }
+        var descriptor = FetchDescriptor<CreditCardBill>(predicate: predicate)
+        descriptor.fetchLimit = 1
+        return try? context.fetch(descriptor).first
     }
 
     private func usefulSnippet(detail: GmailMessageDetail, parsed: ParsedSpend) -> String {

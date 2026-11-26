@@ -1,3 +1,6 @@
 // Replace these with values from Google Cloud Console → APIs & Services → Credentials → iOS OAuth client.
 GOOGLE_CLIENT_ID = 275427361751-v5qglo48ssjonaa586onj1bv73qlqb7m.apps.googleusercontent.com
 GOOGLE_REVERSED_CLIENT_ID = com.googleusercontent.apps.275427361751-v5qglo48ssjonaa586onj1bv73qlqb7m
+
+// GoldAPI.io access token (https://www.goldapi.io) — rotate if exposed.
+GOLDAPI_ACCESS_TOKEN = goldapi-23dacff918e476ed3bd21f381ffab520-io

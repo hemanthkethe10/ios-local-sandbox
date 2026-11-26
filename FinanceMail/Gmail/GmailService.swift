@@ -26,6 +26,22 @@ actor GmailService {
         accessToken: String,
         maxResults: Int = AppConfig.gmailMaxMessages
     ) async throws -> [GmailMessageSummary] {
+        try await listMessages(query: AppConfig.gmailSpendQuery, accessToken: accessToken, maxResults: maxResults)
+    }
+
+    /// Credit-card bill / due reminder mails (separate from spend alerts).
+    func listBillMessages(
+        accessToken: String,
+        maxResults: Int = AppConfig.gmailMaxBillMessages
+    ) async throws -> [GmailMessageSummary] {
+        try await listMessages(query: AppConfig.gmailBillQuery, accessToken: accessToken, maxResults: maxResults)
+    }
+
+    private func listMessages(
+        query: String,
+        accessToken: String,
+        maxResults: Int
+    ) async throws -> [GmailMessageSummary] {
         var collected: [GmailMessageSummary] = []
         var pageToken: String?
         let pageSize = min(100, maxResults)
@@ -33,7 +49,7 @@ actor GmailService {
         repeat {
             var components = URLComponents(string: "https://gmail.googleapis.com/gmail/v1/users/me/messages")!
             var items = [
-                URLQueryItem(name: "q", value: AppConfig.gmailSpendQuery),
+                URLQueryItem(name: "q", value: query),
                 URLQueryItem(name: "maxResults", value: String(pageSize))
             ]
             if let pageToken {

@@ -7,17 +7,32 @@ struct SpendDetailSheet: View {
     @Bindable var transaction: Transaction
     let allTransactions: [Transaction]
 
+    @Query private var aliases: [MerchantAlias]
+
+    @State private var editedMerchant: String = ""
+    @State private var applyToSimilar = true
     @State private var newTag = ""
     @State private var showBody = false
     @State private var confirmRemove = false
+    @State private var renameMessage: String?
 
     private let suggestedTags = ["personal", "work", "family", "reimbursable", "subscription", "one-time", "ignore-later"]
+
+    private var similarNames: [String] {
+        MerchantNameService.similarMerchantNames(to: transaction.merchant, in: allTransactions)
+    }
+
+    private var merchantHistory: [Transaction] {
+        MerchantNameService.history(for: transaction.merchant, in: allTransactions, excluding: transaction.id)
+    }
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     header
+                    merchantCard
+                    historyCard
                     insightsCard
                     tagsCard
                     mailCard
@@ -32,6 +47,9 @@ struct SpendDetailSheet: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done") { dismiss() }
                 }
+            }
+            .onAppear {
+                editedMerchant = transaction.merchant
             }
             .confirmationDialog(
                 "Remove this spend?",
@@ -65,6 +83,102 @@ struct SpendDetailSheet: View {
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Theme.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+    }
+
+    private var merchantCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Merchant")
+                .font(.headline)
+                .foregroundStyle(Theme.ink)
+
+            TextField("Merchant name", text: $editedMerchant)
+                .textInputAutocapitalization(.words)
+                .padding(10)
+                .background(Theme.field, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+
+            Toggle("Tag / rename similar merchant names", isOn: $applyToSimilar)
+                .tint(Theme.accent)
+
+            if applyToSimilar, similarNames.count > 1 {
+                Text("Will update \(similarNames.count) names:")
+                    .font(.caption)
+                    .foregroundStyle(Theme.muted)
+                Text(similarNames.joined(separator: " · "))
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(Theme.ink)
+            }
+
+            Button {
+                saveMerchantRename()
+            } label: {
+                Label("Save merchant name", systemImage: "checkmark.circle")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(Theme.accent)
+            .disabled(editedMerchant.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+
+            if let renameMessage {
+                Text(renameMessage)
+                    .font(.caption)
+                    .foregroundStyle(Theme.accent)
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+    }
+
+    private var historyCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Payment history")
+                .font(.headline)
+                .foregroundStyle(Theme.ink)
+
+            let relatedTotal = ([transaction] + merchantHistory).reduce(0.0) { $0 + $1.amount }
+            Text("Last payment plus earlier spends with this merchant · \(relatedTotal.inrString) total")
+                .font(.caption)
+                .foregroundStyle(Theme.muted)
+
+            // Current payment first
+            historyRow(transaction, isCurrent: true)
+
+            if merchantHistory.isEmpty {
+                Text("No earlier payments found for this merchant.")
+                    .font(.subheadline)
+                    .foregroundStyle(Theme.muted)
+            } else {
+                ForEach(merchantHistory.prefix(12)) { tx in
+                    historyRow(tx, isCurrent: false)
+                }
+                if merchantHistory.count > 12 {
+                    Text("+\(merchantHistory.count - 12) more")
+                        .font(.caption)
+                        .foregroundStyle(Theme.muted)
+                }
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+    }
+
+    private func historyRow(_ tx: Transaction, isCurrent: Bool) -> some View {
+        HStack(alignment: .top) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(tx.date.formatted(date: .abbreviated, time: .shortened))
+                    .font(.subheadline.weight(isCurrent ? .semibold : .regular))
+                    .foregroundStyle(Theme.ink)
+                Text(tx.channel.displayName + (isCurrent ? " · this payment" : ""))
+                    .font(.caption)
+                    .foregroundStyle(Theme.muted)
+            }
+            Spacer()
+            Text(tx.amount.inrString)
+                .font(.subheadline.monospacedDigit().weight(isCurrent ? .semibold : .regular))
+                .foregroundStyle(isCurrent ? Theme.accent : Theme.ink)
+        }
+        .padding(.vertical, 4)
     }
 
     private var insightsCard: some View {
@@ -110,7 +224,7 @@ struct SpendDetailSheet: View {
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .padding(10)
-                    .background(Color.white.opacity(0.7), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .background(Theme.field, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                 Button("Add") { addTag(newTag) }
                     .buttonStyle(.borderedProminent)
                     .tint(Theme.accent)
@@ -155,7 +269,7 @@ struct SpendDetailSheet: View {
                     .foregroundStyle(Theme.ink)
                     .padding(12)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Color.white.opacity(0.65), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .background(Theme.field, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     .textSelection(.enabled)
             } else if !transaction.emailSnippet.isEmpty {
                 Text(transaction.emailSnippet)
@@ -205,6 +319,25 @@ struct SpendDetailSheet: View {
             .padding(.vertical, 4)
             .background(Theme.accent.opacity(0.12), in: Capsule())
             .foregroundStyle(Theme.accent)
+    }
+
+    private func saveMerchantRename() {
+        let count = MerchantNameService.rename(
+            transaction: transaction,
+            to: editedMerchant,
+            applyToSimilar: applyToSimilar,
+            allTransactions: allTransactions,
+            aliases: aliases,
+            modelContext: modelContext
+        )
+        editedMerchant = transaction.merchant
+        if applyToSimilar {
+            renameMessage = count > 0
+                ? "Updated \(count) spend\(count == 1 ? "" : "s") and linked similar names."
+                : "Merchant name saved."
+        } else {
+            renameMessage = "Merchant name saved."
+        }
     }
 
     private func addTag(_ raw: String) {
